@@ -10,7 +10,6 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return const MaterialApp(
       title: 'Trip Fuel Splitter',
-      debugShowCheckedModeBanner: false,
       home: Home()
     );
   }

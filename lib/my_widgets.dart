@@ -6,19 +6,19 @@ class MyTextField extends StatelessWidget {
   final String hint;
   final double width;
   const MyTextField({required this.label, required this.hint, required this.f,
-      this.width = 160.0, super.key,});
+      this.width = 160, super.key,});
 
   @override
   Widget build(BuildContext context) {
     return Column(
       children: [
-        Text(label, style: const TextStyle(fontSize: 13.0, color: Colors.deepPurple)),
-        const SizedBox(height: 4.0),
-        SizedBox(width: width, height: 50.0,
+        Text(label, style: const TextStyle(fontSize: 13, color: Colors.deepPurple)),
+        const SizedBox(height: 4),
+        SizedBox(width: width, height: 50,
           child: TextField(
-            style: const TextStyle(fontSize: 16.0),
+            style: const TextStyle(fontSize: 16),
             decoration: InputDecoration(
-                border: const OutlineInputBorder(), hintText: hint
+                border: const OutlineInputBorder(), hintText: hint, hintStyle: const TextStyle(color: Colors.grey),
             ),
             onChanged: (text) { f(text);},
           ),
@@ -37,8 +37,8 @@ class ResultBox extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        Text(label, style: const TextStyle(fontSize: 12.0, color: Colors.white)),
-        Text(value, style: const TextStyle(fontSize: 16.0, color: Colors.white)),
+        Text(label, style: const TextStyle(fontSize: 12, color: Colors.white)),
+        Text(value, style: const TextStyle(fontSize: 16, color: Colors.white)),
       ],
     );
   }

@@ -73,6 +73,8 @@ class _HomeState extends State<Home> {
     setState(() {
       if (_distance == -1 || _consumption == -1 || _fuelPrice == -1 || _people == -1) {
         clearResults('Please fill all fields');
+      } else if (_distance == -2 || _consumption == -2 || _fuelPrice == -2 || _people == -2 || _parking == -2) {
+        clearResults('Use numbers only');
       } else {
         try {
           Trip trip = Trip(distance: _distance, consumption: _consumption,
@@ -88,7 +90,7 @@ class _HomeState extends State<Home> {
           _message = '${show(trip.totalDistance)} km in total, split between ${show(trip.people)} $people';
           image = chooseImage(trip.totalDistance);
         } catch (e) {
-          clearResults('$e');
+          clearResults('e');
         }
       }
     });
@@ -107,16 +109,16 @@ class _HomeState extends State<Home> {
         body: Center(
           child: Column(
             children: [
-              const SizedBox(height: 12.0),
-              SizedBox(width: 340.0,
+              const SizedBox(height: 12),
+              SizedBox(width: 340,
                 child: Container(
                   color: Colors.deepPurple,
                   child: Column(
                     children: [
-                      const SizedBox(height: 8.0),
-                      const Text('Each person pays', style: TextStyle(fontSize: 16.0, color: Colors.white)),
-                      Text(_perPerson, style: const TextStyle(fontSize: 36.0, color: Colors.white)),
-                      const SizedBox(height: 6.0),
+                      const SizedBox(height: 8),
+                      const Text('Each person pays', style: TextStyle(fontSize: 16, color: Colors.white)),
+                      Text(_perPerson, style: const TextStyle(fontSize: 36, color: Colors.white)),
+                      const SizedBox(height: 6),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                         children: [
@@ -124,51 +126,51 @@ class _HomeState extends State<Home> {
                           ResultBox(label: 'Total cost', value: _total),
                         ],
                       ),
-                      const SizedBox(height: 6.0),
-                      Text(_message, style: const TextStyle(fontSize: 13.0, color: Colors.white)),
-                      const SizedBox(height: 8.0),
+                      const SizedBox(height: 6),
+                      Text(_message, style: const TextStyle(fontSize: 13, color: Colors.white)),
+                      const SizedBox(height: 8),
                     ],
                   ),
                 ),
               ),
-              const SizedBox(height: 12.0),
+              const SizedBox(height: 12),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
-                  MyTextField(label: 'One-way distance (km)', hint: 'e.g. 120', f: updateDistance),
-                  MyTextField(label: 'Liters per 100 km', hint: 'e.g. 8', f: updateConsumption),
+                  MyTextField(label: 'One-way distance (km)', hint: 'e.g 120', f: updateDistance),
+                  MyTextField(label: 'Liters per 100 km', hint: 'e.g 8', f: updateConsumption),
                 ],
               ),
-              const SizedBox(height: 8.0),
+              const SizedBox(height: 8),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
-                  MyTextField(label: 'Fuel price per liter', hint: 'e.g. 1.2', f: updateFuelPrice),
-                  MyTextField(label: 'Number of people', hint: 'e.g. 4', f: updatePeople),
+                  MyTextField(label: 'Fuel price per liter', hint: 'e.g 1.2', f: updateFuelPrice),
+                  MyTextField(label: 'Number of people', hint: 'e.g 4', f: updatePeople),
                 ],
               ),
-              const SizedBox(height: 8.0),
+              const SizedBox(height: 8),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
                   MyTextField(label: 'Parking', hint: 'optional', f: updateParking),
                 ],
               ),
-              const SizedBox(height: 12.0),
+              const SizedBox(height: 12),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
                   ElevatedButton(onPressed: () {setTripType(false);},
-                      child: Text('One way', style: TextStyle(fontSize: 18.0, color: _oneWayColor))),
+                      child: Text('One way', style: TextStyle(fontSize: 18, color: _oneWayColor))),
                   ElevatedButton(onPressed: () {setTripType(true);},
-                      child: Text('Round trip', style: TextStyle(fontSize: 18.0, color: _roundTripColor))),
+                      child: Text('Round trip', style: TextStyle(fontSize: 18, color: _roundTripColor))),
                 ],
               ),
-              const SizedBox(height: 10.0),
+              const SizedBox(height: 10),
               ElevatedButton(onPressed: () {calculate();},
-                  child: const Text('CALCULATE', style: TextStyle(fontSize: 24.0))),
-              const SizedBox(height: 12.0),
-              Image.asset(image, width: 250.0, height: 110.0),
+                  child: const Text('CALCULATE', style: TextStyle(fontSize: 24))),
+              const SizedBox(height: 12),
+              Image.asset(image, width: 250, height: 110),
             ],
           ),
         )
