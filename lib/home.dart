@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'trip.dart';
 import 'my_widgets.dart';
+import 'page2.dart';
 
 class Home extends StatefulWidget {
   const Home({Key? key}) : super(key: key);
@@ -167,8 +168,19 @@ class _HomeState extends State<Home> {
                 ],
               ),
               const SizedBox(height: 10),
-              ElevatedButton(onPressed: () {calculate();},
-                  child: const Text('CALCULATE', style: TextStyle(fontSize: 24))),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                children: [
+                  ElevatedButton(onPressed: () {calculate();},
+                      child: const Text('CALCULATE', style: TextStyle(fontSize: 24))),
+                  ElevatedButton(onPressed: () {
+                    Navigator.of(context).push(
+                      MaterialPageRoute(builder: (context) => const Page2())
+                    );
+                  },
+                      child: const Icon(Icons.navigate_next, size: 30)),
+                ],
+              ),
               const SizedBox(height: 12),
               Image.asset(image, width: 250, height: 110),
             ],
